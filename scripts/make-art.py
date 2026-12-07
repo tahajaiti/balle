@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the README art from the same pixel grid the app uses (Sources/WalleCore/Mascot.swift).
+"""Draws the README art from the same pixel grid the app uses (src/mascot.rs).
 
     python3 scripts/make-art.py      # writes assets/*.svg
 """
@@ -48,7 +48,7 @@ def bot(x0, y0, px, grid=BASE, pal=None, mono=None, skip=""):
             out.append(f'<rect x="{x0 + x * px}" y="{y0 + y * px}" width="{px}" height="{px}" fill="{c}"/>')
     return "".join(out)
 
-MONO = "ui-monospace,SFMono-Regular,Menlo,monospace"
+MONO = "ui-monospace,SFMono-Regular,JetBrains Mono,Menlo,monospace"
 SANS = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"
 
 def svg(w, h, body):
@@ -57,16 +57,17 @@ def svg(w, h, body):
 
 def write(name, s):
     os.makedirs("assets", exist_ok=True)
-    open(os.path.join("assets", name), "w").write(s)
+    with open(os.path.join("assets", name), "w", encoding="utf-8") as f:
+        f.write(s)
     print("wrote assets/" + name)
 
 # 1. The robot alone (small, for anywhere).
-write("walle.svg", svg(132, 108, bot(0, 0, 12)))
+write("balle.svg", svg(132, 108, bot(0, 0, 12)))
 
 # 2. Banner: robot sweeping a pile of agent exhaust.
 pile = ""
 blocks = [(0, 3), (1, 3), (2, 3), (3, 3), (4, 3), (1, 2), (2, 2), (3, 2), (2, 1), (5, 3), (4, 2)]
-cols = ["#d75f00", "#5f87d7", "#8a8a8a", "#d7af5f", "#5f87d7", "#d75f00", "#8a8a8a", "#d7af5f", "#5f87d7", "#8a8a8a", "#d75f00"]
+cols = ["#d75f00", "#5f87d7", "#6edcba", "#d7af5f", "#cd91fa", "#d75f00", "#8a8a8a", "#d7af5f", "#5f87d7", "#6edcba", "#d75f00"]
 for (bx, by), c in zip(blocks, cols):
     pile += f'<rect x="{560 + bx * 18}" y="{120 + by * 18}" width="16" height="16" rx="2" fill="{c}" opacity="0.85"/>'
 labels = (f'<text x="610" y="100" text-anchor="middle" font-family="{MONO}" font-size="12" fill="#8a8a8a">tmp_pack_*</text>'
@@ -76,9 +77,9 @@ banner = (
     + '<rect x="0" y="192" width="720" height="28" fill="#1f1f25"/>'
     + bot(376, 66, 14, pose("sweep"))
     + pile + labels
-    + f'<text x="40" y="96" font-family="{MONO}" font-weight="700" font-size="56" fill="#f2f2f2">walle</text>'
+    + f'<text x="40" y="96" font-family="{MONO}" font-weight="700" font-size="56" fill="#f2f2f2">balle</text>'
     + f'<text x="42" y="130" font-family="{SANS}" font-size="17" fill="#b0b0b0">cleans up after your</text>'
-    + f'<text x="42" y="152" font-family="{SANS}" font-size="17" fill="#b0b0b0">coding agents</text>'
+    + f'<text x="42" y="152" font-family="{SANS}" font-size="17" fill="#b0b0b0">coding agents · Linux &amp; macOS</text>'
 )
 write("banner.svg", svg(720, 220, banner))
 

@@ -1,0 +1,23 @@
+[package]
+name = "balle"
+version = "0.2.0"
+edition = "2021"
+description = "Guarded disk space and coding-agent exhaust janitor for Linux and macOS"
+license = "MIT"
+readme = "README.md"
+
+[lib]
+name = "balle_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "balle"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+codegen-units = 1
